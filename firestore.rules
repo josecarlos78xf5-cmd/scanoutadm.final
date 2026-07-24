@@ -1,0 +1,25 @@
+rules_version = '2';
+
+// Firestore Security Rules — ScanOut / ScanOut Admin (modelo simplificado)
+//
+// Como aplicar: Firebase Console -> Firestore Database -> Regras -> colar
+// este conteúdo -> Publicar.
+//
+// Modelo atual: qualquer usuário autenticado no Firebase Authentication tem
+// acesso de leitura e escrita a todas as coleções. O controle de quem pode
+// logar é feito manualmente por você, criando (ou não) contas em
+// Authentication — não há mais checagem de papel/ativo no Firestore.
+//
+// Isso é adequado para uma equipe pequena e de confiança. Se no futuro vocês
+// crescerem e quiserem reativar a separação entre "colaborador" e
+// "almoxarifado", me avise — eu volto a fazer as regras baseadas no
+// documento em colaboradores/{uid}.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    match /{document=**} {
+      allow read, write: if request.auth != null;
+    }
+  }
+}
